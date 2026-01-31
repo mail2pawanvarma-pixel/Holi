@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Holi Celebration</title>
+
+<style>
+/* =====================
+   GLOBAL RESET & BASE
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* =====================
+   LANDING SCREEN
+===================== */
+#landing {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(270deg, #ff00ff, #00ffff, #ffff00, #ff0000);
+  background-size: 600% 600%;
+  animation: gradientMove 8s ease infinite, zoomPulse 4s ease-in-out infinite;
+  z-index: 10;
+}
+
+#landing h1 {
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 25px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+#revealBtn {
+  padding: 14px 34px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  color: #fff;
+  background: #000;
+  box-shadow: 0 0 20px #00ffff, 0 0 40px #ff00ff;
+  animation: neonGlow 2s infinite alternate;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes zoomPulse {
+  0%,100% {transform: scale(1);}
+  50% {transform: scale(1.05);}
+}
+
+@keyframes neonGlow {
+  from {box-shadow: 0 0 10px #0ff;}
+  to {box-shadow: 0 0 30px #f0f;}
+}
+
+/* =====================
+   MAIN CELEBRATION PAGE
+===================== */
+#main {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #3a006f, #060018);
+  display: none;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Happy Holi Text */
+#holiText {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #ff00ff, #00ffff);
+  background-size: 200% 200%;
+  animation: disco 3s linear infinite, blink 2s infinite;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255,0,255,0.6);
+}
+
+@keyframes disco {
+  0% {background-position: 0% 50%;}
+  100% {background-position: 100% 50%;}
+}
+
+@keyframes blink {
+  50% {opacity: 0.85;}
+}
+
+/* Holi GIF */
+#holiGif {
+  display: block;
+  width: 90%;
+  max-width: 420px;
+  margin: 15px auto;
+  border-radius: 16px;
+  animation: gifPulse 4s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(0,255,255,0.4);
+}
+
+@keyframes gifPulse {
+  0%,100% {transform: scale(1);}
+  50% {transform: scale(1.05);}
+}
+
+/* Greeting Message */
+#greeting {
+  text-align: center;
+  font-size: 1.3rem;
+  margin: 10px 15px;
+  padding: 15px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.4);
+  box-shadow: 0 0 25px rgba(0,255,255,0.3);
+}
+
+#greeting span {
+  color: #00ffff;
+  animation: nameGlow 2s infinite alternate, nameZoom 4s infinite;
+}
+
+@keyframes nameGlow {
+  from {text-shadow: 0 0 10px #0ff;}
+  to {text-shadow: 0 0 25px #f0f;}
+}
+
+@keyframes nameZoom {
+  50% {transform: scale(1.05);}
+}
+
+/* =====================
+   INPUT SECTION
+===================== */
+#controls {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+}
+
+input, textarea {
+  width: 90%;
+  max-width: 420px;
+  margin: 6px 0;
+  padding: 10px;
+  background: #050012;
+  border: 1px solid #00ffff;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+/* Gift Button */
+.gift-button {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 12px 24px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, gold, orange);
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  animation: bounce 2s infinite, glowGift 1.5s infinite alternate;
+}
+
+@keyframes bounce {
+  50% {transform: translateY(-5px);}
+}
+
+@keyframes glowGift {
+  from {box-shadow: 0 0 10px gold;}
+  to {box-shadow: 0 0 25px orange;}
+}
+
+/* WhatsApp Button */
+#shareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 0 15px rgba(37,211,102,0.6);
+}
+
+#shareBtn:hover {
+  box-shadow: 0 0 25px rgba(37,211,102,1);
+}
+
+/* =====================
+   CELEBRATION EFFECTS
+===================== */
+canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING SCREEN -->
+<div id="landing">
+  <h1>Special Holi message waiting for you</h1>
+  <button id="revealBtn">Click to Reveal</button>
+</div>
+
+<!-- MAIN CELEBRATION -->
+<div id="main">
+  <canvas id="fx"></canvas>
+
+  <div id="holiText">Happy Holi</div>
+  <img src="Holi.gif" id="holiGif" alt="Holi Celebration">
+
+  <div id="greeting"></div>
+
+  <div id="controls">
+    <input id="nameInput" placeholder="Enter your name">
+    <textarea id="msgInput" rows="2" placeholder="Type your message"></textarea>
+
+    <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+    <a href="YOUR_AFFILIATE_LINK" target="_blank" class="gift-button">
+      🎁 Special Holi Gifts 🎁 👇
+    </a>
+
+    <br>
+    <button id="shareBtn">🟢 Share on WhatsApp</button>
+  </div>
+</div>
+
+<audio id="music" src="Holi.mp3" loop></audio>
+
+<script>
+/* =====================
+   URL PARAM HANDLING
+===================== */
+const params = new URLSearchParams(location.search);
+let name = params.get("name") || "Someone";
+let msg = params.get("msg") || "aapko Holi ki bahut bahut badhai";
+
+const greetingEl = document.getElementById("greeting");
+const nameInput = document.getElementById("nameInput");
+const msgInput = document.getElementById("msgInput");
+
+nameInput.value = name;
+msgInput.value = msg;
+
+function updateGreeting() {
+  name = nameInput.value || "Someone";
+  msg = msgInput.value || "aapko Holi ki bahut bahut badhai";
+  greetingEl.innerHTML = `<span>${name}</span> ki taraf se: ${msg}`;
+}
+
+nameInput.oninput = updateGreeting;
+msgInput.oninput = updateGreeting;
+updateGreeting();
+
+/* =====================
+   REVEAL ACTION
+===================== */
+document.getElementById("revealBtn").onclick = () => {
+  document.getElementById("landing").style.display = "none";
+  document.getElementById("main").style.display = "block";
+  document.getElementById("music").play();
+};
+
+/* =====================
+   WHATSAPP SHARE
+===================== */
+document.getElementById("shareBtn").onclick = () => {
+  const url = `${location.origin}${location.pathname}?name=${encodeURIComponent(name)}&msg=${encodeURIComponent(msg)}`;
+  const text = `${name} ki taraf se: ${msg}\n${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+};
+
+/* =====================
+   CANVAS CELEBRATION FX
+===================== */
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+let W, H;
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.onresize = resize;
+
+const particles = [];
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 4 + 1,
+    dy: Math.random() * 1 + 0.5,
+    color: `hsl(${Math.random()*360},100%,60%)`
+  });
+}
+
+function animate() {
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.fillStyle = p.color;
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fill();
+    p.y += p.dy;
+    if (p.y > H) p.y = 0;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
